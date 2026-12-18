@@ -333,7 +333,7 @@
       };
       v.onMove = function (e) {
         var g = v.gesture, dx;
-        if (!g) return;
+        if (!g || v.menuOpen) return;   // a hold opened the menu: the card behind it stays put
         dx = (e.clientX || 0) - g.x0;
         if (Math.abs(dx) >= TAP_PX && !g.moved) { g.moved = true; clearTimeout(v.holdT); }
         if (!g.flipped && Math.abs(dx) >= SWIPE_PX) { g.flipped = true; flip(v, g.slot, dx < 0 ? 1 : -1); }

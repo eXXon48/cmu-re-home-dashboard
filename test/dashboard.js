@@ -254,6 +254,17 @@ test("touch: hold on a card opens the menu, tap an item opens it, tap outside cl
   assert.strictEqual(menu(h).style.display, "none");
 });
 
+test("a slide after a hold opened the menu does not flip the card behind it", function () {
+  var L = load(), h = host();
+  mountWith(L, h, { row1: "wide-small", row1a: "p/w,p/w2" });
+  var r = root(h), c = drawn(h)[0];
+  r.on.mousedown({ target: c, clientX: 300 }); L.fire(700);
+  assert.strictEqual(menu(h).style.display, "block");
+  r.on.mousemove({ target: c, clientX: 200 }); r.on.mouseup({ target: c, clientX: 200 }); L.fire(250);
+  assert.ok(shownIn(h, "p/w") && !shownIn(h, "p/w2"), "no flip behind the menu");
+  assert.strictEqual(menu(h).style.display, "block");
+});
+
 test("home re-sync follows the installed widgets; unmount cleans up", function () {
   var L = load(), h = host([]);
   mountWith(L, h, { row1: "wide-small", row1a: "p/w,p/w2" });
