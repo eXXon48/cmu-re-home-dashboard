@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 env:
-  REVISED_SDK_REV: 7375d0dbec0c1525adf9e67b36a160f58c5d1d5a
+  REVISED_SDK_REV: 0e7a748804400bde93620291a83f477dfdbb5c0d
 
 jobs:
   build:
