@@ -1,0 +1,1 @@
+RevisedDashboardSettings({ row1: "{{ row1 }}", row1a: "{{ row1a }}", row1b: "{{ row1b }}", row1c: "{{ row1c }}", row2: "{{ row2 }}", row2a: "{{ row2a }}", row2b: "{{ row2b }}", row2c: "{{ row2c }}" });
