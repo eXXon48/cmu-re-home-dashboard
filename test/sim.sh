@@ -43,6 +43,13 @@ function key1(type, k) {
   e.initEvent(type, true, true); e.keyCode = k; e.which = k; t.dispatchEvent(e);
 }
 function key(k) { key1("keydown", k); key1("keyup", k); }
+function mouse(type, x, y) {
+  var e = document.createEvent("MouseEvents");
+  e.initMouseEvent(type, true, true, window, 1, x, y, x, y, false, false, false, false, 0, null);
+  (document.elementFromPoint(x, y) || document.body).dispatchEvent(e);
+}
+function tap(i) { var r = tiles()[i].getBoundingClientRect(), x = Math.round(r.left + r.width / 2), y = Math.round(r.top + r.height / 2);
+  mouse("mousedown", x, y); mouse("mouseup", x, y); }
 '
 J() { "$sdk" preview eval "$P
 $1" 2>/dev/null; }
@@ -106,6 +113,11 @@ K 13
 until_js 'framework.getCurrCtxtId() !== "HomeScreen"' 10 && pass press_opens || fail press_opens "still on Home"
 home || fail home_again "the dashboard did not come back"
 check focus_kept_after_app "$(J 'foc()')" 3
+
+# tap another tile: it is focused at once and opens a moment later
+check tap_focuses_first "$(J 'tap(0); foc() + "/" + framework.getCurrCtxtId()')" 0/HomeScreen
+until_js 'framework.getCurrCtxtId() !== "HomeScreen"' 10 && pass tap_then_opens || fail tap_then_opens "still on Home"
+home || fail home_after_tap "the dashboard did not come back"
 
 uninstall cmu-re-home-dashboard
 restart_hmi

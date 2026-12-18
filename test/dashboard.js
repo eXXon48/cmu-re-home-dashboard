@@ -176,21 +176,28 @@ test("home re-sync and unmount cleanup", function () {
   L.home();
 });
 
-test("touch: tap focuses and opens, hold opens the menu, tap an item opens it, tap outside closes", function () {
+test("touch: tap focuses then opens, hold opens the menu, tap an item opens it, tap outside closes", function () {
   var L = load(), h = host();
   L.impl.mount(h.ctx);
   var r = root(h), t = tiles(h);
   r.on.mousedown({ target: t[3].children[0] }); r.on.mouseup({ target: t[3] });
   assert.strictEqual(focusedIn(tiles(h)), 3);
+  assert.deepStrictEqual(h.opened, [], "highlight first");
+  L.fire(250);
   assert.deepStrictEqual(h.opened, ["communication"]);
+  r.on.mousedown({ target: t[3] }); r.on.mouseup({ target: t[3] });   // focused: opens at once
+  assert.deepStrictEqual(h.opened, ["communication", "communication"]);
+  h.opened.length = 1;
   r.on.mousedown({ target: t[2] }); L.fire(700); r.on.mouseup({ target: t[2] });
   assert.strictEqual(menu(h).style.display, "block");
   assert.deepStrictEqual(h.opened, ["communication"]);
   r.on.mousedown({ target: menu(h) }); r.on.mouseup({ target: menu(h) });
   assert.strictEqual(menu(h).style.display, "none");
-  r.on.mousedown({ target: t[1] }); r.on.mouseup({ target: t[1] });   // Today: menu
+  r.on.mousedown({ target: t[1] }); r.on.mouseup({ target: t[1] }); L.fire(250);   // Today: menu
   var it = items(h)[3];
   r.on.mousedown({ target: it.children[0] }); r.on.mouseup({ target: it });
+  assert.deepStrictEqual(h.opened, ["communication"], "item highlight first");
+  L.fire(250);
   assert.deepStrictEqual(h.opened, ["communication", "navigation"]);
   assert.strictEqual(menu(h).style.display, "none");
 });

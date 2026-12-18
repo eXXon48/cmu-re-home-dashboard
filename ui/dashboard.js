@@ -4,7 +4,7 @@
  */
 (function () {
   var KEY = "cmu-re-home-dashboard/dashboard";
-  var HOLD_MS = 700, CLOCK_MS = 10000;
+  var HOLD_MS = 700, CLOCK_MS = 10000, OPEN_MS = 250;
   // the demo's 680 px screen scaled to 800 in x; in y the rows sit below the skin's status icons
   // (as the grid layout), in the 800 x 452 layout root (screen y 32)
   var TILES = [
@@ -122,6 +122,12 @@
   }
   function holdEnd(v) { clearTimeout(v.holdT); var h = v.held; v.held = false; return h; }
 
+  // a tap on another entry focuses it first, so the highlight shows, then opens it
+  function later(v, fn) {
+    clearTimeout(v.openT);
+    v.openT = setTimeout(function () { if (view === v) fn(); }, OPEN_MS);
+  }
+
   function hit(v, e) {
     for (var n = e; n && n !== v.root; n = n.parentNode) {
       if (n.dbTile !== undefined) return { tile: n.dbTile };
@@ -180,9 +186,13 @@
         if (v.menuOpen) {
           if (h.item === undefined) { if (d.item === undefined) setMenu(false); return; }
           if (h.item !== d.item) return;
-          mf = h.item; openItem(mf);
+          if (h.item === mf) { openItem(mf); return; }
+          mf = h.item; paint(v);
+          later(v, function () { openItem(h.item); });
         } else if (h.tile !== undefined && h.tile === d.tile) {
-          tf = h.tile; paint(v); pressTile(tf);
+          if (h.tile === tf) { pressTile(tf); return; }
+          tf = h.tile; paint(v);
+          later(v, function () { pressTile(h.tile); });
         }
       };
       v.root.addEventListener("mousedown", v.onDown, false);
@@ -221,6 +231,7 @@
       if (!v) return;
       clearTimeout(v.clockT);
       clearTimeout(v.holdT);
+      clearTimeout(v.openT);
       for (i = 0; i < v.tiles.length; i++) drop(v.tiles[i]);
       v.root.removeEventListener("mousedown", v.onDown, false);
       v.root.removeEventListener("mouseup", v.onUp, false);
