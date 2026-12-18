@@ -1,0 +1,12 @@
+name: cmu-re-home-dashboard
+version: 0.1.0
+targetCMU: "74.00.324A"
+category: Skins
+description: "Home screen as a dashboard of live tiles"
+provides: "revised-home-layout"
+conflicts: "revised-home-layout"
+depends: "revised-home (>= 2)"
+layout:
+  id: dashboard
+  title: "Dashboard"
+  main: ui/dashboard.js
