@@ -1,12 +1,25 @@
 name: cmu-re-home-dashboard
-version: 0.1.0
+version: 0.2.0
 targetCMU: "74.00.324A"
 category: Skins
-description: "Home screen as a dashboard of live tiles"
+description: "Home screen as a dashboard of widgets"
 provides: "revised-home-layout"
 conflicts: "revised-home-layout"
-depends: "revised-home (>= 2)"
+depends: "revised-home (>= 2), cmu-re-store (>= 1.20.0)"
 layout:
   id: dashboard
   title: "Dashboard"
   main: ui/dashboard.js
+config:
+  fields:
+    - { key: row1, type: select, label: Top row, default: wide-small, options: [{ label: Extra wide, value: xwide }, { label: Wide and small, value: wide-small }, { label: Three small, value: three-small }] }
+    - { key: row1a, type: widgets, label: Top row 1, shapes: [xwide, wide, small], default: [cmu-re-data-bridge/nowplaying] }
+    - { key: row1b, type: widgets, label: Top row 2, shapes: [small], default: [cmu-re-widget-clock/today] }
+    - { key: row1c, type: widgets, label: Top row 3, shapes: [small] }
+    - { key: row2, type: select, label: Bottom row, default: wide-small, options: [{ label: Extra wide, value: xwide }, { label: Wide and small, value: wide-small }, { label: Three small, value: three-small }] }
+    - { key: row2a, type: widgets, label: Bottom row 1, shapes: [xwide, wide, small], default: [cmu-re-data-bridge/calls] }
+    - { key: row2b, type: widgets, label: Bottom row 2, shapes: [small] }
+    - { key: row2c, type: widgets, label: Bottom row 3, shapes: [small] }
+  outputs:
+    - { template: ui/settings.js.tpl, path: ui/settings.js }
+  apply: none
