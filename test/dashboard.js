@@ -216,6 +216,17 @@ test("press and tap press the shown widget; a tap on another card focuses it fir
   assert.deepStrictEqual(h.opened, []);
 });
 
+test("a knob turn before the delayed press cancels it", function () {
+  var L = load(), h = host();
+  mountWith(L, h, { row1: "wide-small", row1a: "p/w", row1b: "p/s1" });
+  var r = root(h), c = drawn(h);
+  r.on.mousedown({ target: c[1] }); r.on.mouseup({ target: c[1] });
+  L.impl.key("ccw");
+  L.fire(250);
+  assert.strictEqual(h.mounted["p/s1"].pressed, 0, "the focus moved on: nothing is pressed");
+  assert.deepStrictEqual(h.opened, []);
+});
+
 test("hold opens the menu, the release is ignored; menu knob, press, back", function () {
   var L = load(), h = host();
   L.impl.mount(h.ctx);

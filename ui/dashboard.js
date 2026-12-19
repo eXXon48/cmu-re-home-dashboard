@@ -327,6 +327,7 @@
       syncWidgets(v);
       paint(v);
       v.onDown = function (e) {
+        clearTimeout(v.openT);
         v.down = hit(v, e.target);
         v.gesture = !v.menuOpen && drawn(v, v.down.tile) ? { slot: v.places[v.down.tile], x0: e.clientX || 0, moved: false, flipped: false } : null;
         holdStart(v);
@@ -365,6 +366,7 @@
     key: function (ev) {
       var v = view;
       if (!v) return false;
+      clearTimeout(v.openT); // the focus may move: a tap's pending open is dropped
       if (ev === "selectStart") { holdStart(v); return true; }
       if (ev === "select") {
         if (!holdEnd(v)) { if (v.menuOpen) openItem(mf); else pressPlace(tf); }
